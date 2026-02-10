@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, BookOpen, Settings } from "lucide-react";
+import { Home, GraduationCap, BookOpen, Settings } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navItems = [
   { href: "/dashboard", label: "Home", icon: Home },
+  { href: "/lingo", label: "Lingo", icon: GraduationCap },
   { href: "/vocabulary", label: "Vocabulary", icon: BookOpen },
   { href: "/settings", label: "Settings", icon: Settings },
 ];
@@ -14,9 +15,10 @@ const navItems = [
 export function MobileNav() {
   const pathname = usePathname();
 
-  // Hide on article pages - audio player takes this space
+  // Hide on article and story reader pages - bottom controls take this space
   const isArticlePage = pathname.startsWith("/article/");
-  if (isArticlePage) return null;
+  const isStoryPage = pathname.startsWith("/lingo/") && pathname !== "/lingo";
+  if (isArticlePage || isStoryPage) return null;
 
   return (
     <nav className="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-white/95 backdrop-blur-md border-t border-[#e8dfd3]">

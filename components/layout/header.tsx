@@ -3,12 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { SignedIn, SignedOut, UserButton } from "@clerk/nextjs";
-import { BookOpen, Home, Settings } from "lucide-react";
+import { BookOpen, GraduationCap, Home, Settings } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const navItems = [
   { href: "/dashboard", label: "Dashboard", icon: Home },
+  { href: "/lingo", label: "Lingo", icon: GraduationCap },
   { href: "/vocabulary", label: "Vocabulary", icon: BookOpen },
   { href: "/settings", label: "Settings", icon: Settings },
 ];
